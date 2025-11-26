@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import ProfileCreation from "@/components/dashboard/profileCreation";
 import CarrerCreation from "@/components/dashboard/carrerCreation";
+import { RoadmapTimeline } from "@/components/dashboard/roadmap-timeline";
 import { useSearchParams } from "next/navigation";
 
 interface RoadmapStep {
@@ -13,6 +14,8 @@ interface RoadmapStep {
   description: string;
   completed: boolean;
   skill: string;
+  duration?: string;
+  progress?: number;
 }
 
 function Dashboard() {
@@ -71,10 +74,10 @@ function Dashboard() {
         const mappedSteps: RoadmapStep[] = steps.map((s: any) => ({
           step: s.title,
           description: `Skill: ${s.skill?.name ?? "N/A"}`,
-          status: s.completed ? "completed" : "upcoming",
+          completed: s.completed ?? false,
           progress: s.completed ? 100 : 0,
           duration: "4 weeks",
-          skill: [s.skill?.name ?? "General"],
+          skill: s.skill?.name ?? "General",
         }));
 
         setRoadmap(mappedSteps);
@@ -86,6 +89,19 @@ function Dashboard() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStepComplete = (stepIndex: number) => {
+    setRoadmap(prevRoadmap => {
+      const newRoadmap = [...prevRoadmap];
+      newRoadmap[stepIndex] = {
+        ...newRoadmap[stepIndex],
+        completed: true,
+        progress: 100
+      };
+      toast.success(`Step "${newRoadmap[stepIndex].step}" marked as complete!`);
+      return newRoadmap;
+    });
   };
 
   useEffect(() => {
@@ -120,24 +136,16 @@ function Dashboard() {
 
   // Step 3: Show roadmap
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>{careerTitle ? `Career Roadmap: ${careerTitle}` : "Your Career Roadmap"}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {roadmap.length === 0 ? (
-            <p>No roadmap generated yet. Select a career to generate roadmap.</p>
-          ) : (
-            roadmap.map((step, index) => (
-              <Card key={index} className={`border p-4 ${step.completed ? "bg-green-500" : ""}`}>
-                <h3 className="font-semibold">{step.step}</h3>
-                <p className="text-sm text-muted-foreground">{step.description}</p>
-              </Card>
-            ))
-          )}
-        </CardContent>
-      </Card>
+    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-background">
+      <RoadmapTimeline 
+        steps={roadmap.map((step, index) => ({
+          ...step,
+          duration: step.duration || "4 weeks",
+          progress: step.completed ? 100 : (index === roadmap.findIndex(s => !s.completed) ? 30 : 0)
+        }))} 
+        careerTitle={careerTitle}
+        onStepComplete={handleStepComplete}
+      />
     </div>
   );
 }

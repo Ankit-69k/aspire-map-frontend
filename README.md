@@ -1,9 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎯 Aspire Map - AI-Powered Career Guidance Platform
 
-## Getting Started
+A modern, intelligent career guidance platform that helps students discover their ideal career path and provides personalized learning roadmaps powered by AI.
 
-First, run the development server:
+## ✨ Features
 
+### 🧑‍🎓 Smart Profile Creation
+- Comprehensive student profile builder
+- Captures education, skills, interests, and projects
+- Dynamic form with real-time validation
+- Beautiful, responsive UI with smooth animations
+
+### 🚀 AI-Powered Career Recommendations
+- Personalized career suggestions based on student profile
+- Industry outlook and growth potential analysis
+- Emerging field identification
+- Interactive career selection with visual feedback
+- Improved card spacing for better readability
+
+### 🗺️ Interactive Learning Roadmap
+- **Step-by-step learning path** tailored to chosen career
+- **Progress tracking** with visual indicators
+- **Mark steps as complete** to track your journey
+- Real-time progress bar updates
+- Skill-based milestones with duration estimates
+- Beautiful timeline visualization with status badges
+
+### 💬 AI Chatbot Assistant
+- Intelligent career guidance chatbot
+- Context-aware responses
+- Helpful tips and recommendations
+
+### ⚙️ Settings & Customization
+- Profile management
+- Notification preferences
+- Privacy controls
+- Theme customization (light/dark mode)
+
+## 🛠️ Tech Stack
+
+### Frontend Framework
+- **Next.js 15.5.3** - React framework with App Router
+- **React 19.1.0** - UI library
+- **TypeScript 5** - Type-safe development
+
+### UI Components & Styling
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Radix UI** - Accessible component primitives
+  - Accordion, Dialog, Dropdown, Tabs, Progress, and more
+- **shadcn/ui** - Beautiful, customizable components
+- **Lucide React** - Icon library
+- **Motion** - Animation library for smooth transitions
+- **class-variance-authority** - Component variant management
+- **tailwind-merge** - Intelligent class merging
+
+### Form Management
+- **React Hook Form 7.62** - Performant form handling
+- **Zod 4.1.8** - Schema validation
+- **@hookform/resolvers** - Form validation integration
+
+### Data Visualization
+- **Recharts 2.15** - Chart library for analytics
+
+### UI Enhancements
+- **Sonner** - Toast notifications
+- **next-themes** - Theme management
+- **Embla Carousel** - Touch-friendly carousel
+- **React Resizable Panels** - Flexible layouts
+- **Vaul** - Drawer component
+
+### Development Tools
+- **ESLint 9** - Code linting
+- **PostCSS** - CSS processing
+- **tw-animate-css** - Animation utilities
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 20+ installed
+- npm, yarn, pnpm, or bun package manager
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd aspire-map-frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Set up environment variables:
+Create a `.env` file in the root directory:
+```env
+NEXT_PUBLIC_API_URL=your_backend_api_url
+```
+
+4. Run the development server:
 ```bash
 npm run dev
 # or
@@ -14,23 +113,92 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+aspire-map-frontend/
+├── app/                      # Next.js App Router pages
+│   ├── dashboard/           # Dashboard page
+│   ├── globals.css          # Global styles
+│   └── layout.tsx           # Root layout
+├── components/              # React components
+│   ├── dashboard/          # Dashboard-specific components
+│   │   ├── carrerCreation.tsx      # Career selection UI
+│   │   ├── profileCreation.tsx     # Profile builder
+│   │   ├── roadmap-timeline.tsx    # Interactive roadmap
+│   │   └── chatbot-interface.tsx   # AI chatbot
+│   └── ui/                 # Reusable UI components (shadcn)
+├── hooks/                   # Custom React hooks
+├── lib/                     # Utility functions
+├── public/                  # Static assets
+└── package.json            # Dependencies
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Key Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Career Selection (`carrerCreation.tsx`)
+- Grid layout with responsive design
+- Hover effects and animations
+- Selection state management
+- Integration with backend API
 
-## Deploy on Vercel
+### Roadmap Timeline (`roadmap-timeline.tsx`)
+- Timeline visualization with status indicators
+- Progress tracking with completion buttons
+- Step-by-step navigation
+- Dynamic progress calculation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Profile Creation (`profileCreation.tsx`)
+- Multi-section form (Education, Skills, Projects)
+- Form validation with Zod
+- Dynamic field management
+- Smooth transitions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 API Integration
+
+The frontend connects to a backend API for:
+- Profile management (`/profile`)
+- Career recommendations (`/llm/careerRecommendations`)
+- Roadmap generation (`/llm/careerRoadmap`)
+- Career selection (`/career`)
+
+## 🎯 Recent Updates
+
+### Roadmap Improvements
+- ✅ Added interactive "Mark as Complete" buttons
+- ✅ Real-time progress tracking
+- ✅ Toast notifications for user actions
+- ✅ Automatic progress bar updates
+
+### Career Grid Enhancements
+- ✅ Improved card spacing (gap-8)
+- ✅ Better visual hierarchy
+- ✅ Enhanced hover effects
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is private and proprietary.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org)
+- UI components from [shadcn/ui](https://ui.shadcn.com)
+- Icons from [Lucide](https://lucide.dev)
